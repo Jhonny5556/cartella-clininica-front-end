@@ -101,6 +101,7 @@ export class AggiungiPazienteComponent implements OnInit {
             this.resetForm();
             this.pazienteAggiunto.emit(); // Aggiorna la lista
             
+            //per gli alert ho usato sweetalert2 , qui sotto c'è un esempio di alert di successo dopo la modifica
             Swal.fire({
               icon: 'success',
               title: 'Modificato!',

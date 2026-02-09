@@ -91,7 +91,8 @@
             <button mat-icon-button color="primary" (click)="modifica(p)" matTooltip="Modifica">
               <mat-icon>edit</mat-icon>
             </button>
-            <button mat-icon-button color="warn" (click)="elimina(p.id)" matTooltip="Elimina">
+            <button mat-icon-button color="warn" (click)="elimina(p.id)" matTooltip="Elimina" >
+
               <mat-icon>delete</mat-icon>
             </button>
           </td>
@@ -100,8 +101,5 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="riga-paziente"></tr>
 
-        <tr class="mat-row" *matNoDataRow>
-          <td class="mat-cell" colspan="7" style="padding: 20px; text-align: center; color: gray;">
-            Nessun paziente trovato per "{{input.value}}"
-          </td>
-        </tr>
+        
+          

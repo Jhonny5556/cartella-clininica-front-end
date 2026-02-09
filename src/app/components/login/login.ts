@@ -68,11 +68,11 @@ export class LoginComponent implements OnInit {
         next: (response: any) => {
           console.log("Login OK!", response);
           
-          // 1. Salviamo i dati 
+          // Salviamo i dati 
           sessionStorage.setItem('userCognome', response.cognome);
           sessionStorage.setItem('userRuolo', response.ruolo);
           sessionStorage.setItem('areaNome', response.areaNome);
-          // 2. Salviamo il codice mascherato dell'Area
+          //Salviamo il codice mascherato dell'Area
           // Java ci risponderà con un token per l'area e lo maschereremo come 'areaToken'
           sessionStorage.setItem('areaToken', response.codiceArea);
           

@@ -60,7 +60,7 @@ export class DashboardComponent implements OnInit {
       token = 'token-chirurgia';
     }
 
-    // 2. Salviamo il TOKEN con la chiave 'repartoToken'
+    // Salviamo il TOKEN con la chiave 'repartoToken'
     //questa chiave viene letta dall'auth.interceptor.ts
     sessionStorage.setItem('repartoToken', token);
 

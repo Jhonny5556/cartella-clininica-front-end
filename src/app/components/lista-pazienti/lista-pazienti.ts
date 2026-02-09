@@ -104,8 +104,9 @@ export class ListaPazienti implements OnInit {
     showCancelButton: true,
     confirmButtonColor: '#d33',
     cancelButtonColor: '#3085d6',
-    confirmButtonText: "Sì, elimina!",
-    cancelButtonText: 'Annulla'
+    confirmButtonText: 'Si, elimina!',
+    denyButtonColor: "No, non eliminare",
+
   }).then((result) => {
     
     // qui se l'utente clicca si
