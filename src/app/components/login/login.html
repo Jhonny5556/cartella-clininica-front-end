@@ -1,0 +1,52 @@
+<div class="login-background">
+
+  <mat-card class="login-card">
+    <mat-card-header style="justify-content: center;">
+      <mat-card-title>Accedi a Cartella Clinica</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div style="text-align: center; margin: 20px 0;">
+        <mat-icon style="font-size: 60px; width: 60px; height: 60px; color: #3f51b5;">local_hospital</mat-icon>
+      </div>
+
+      <div *ngIf="erroreMsg" style="color: red; text-align: center; margin-bottom: 15px; font-weight: bold;">
+        {{ erroreMsg }}
+      </div>
+
+      <form (ngSubmit)="accedi()">
+
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Seleziona Presidio / ASL</mat-label>
+          <mat-select [(ngModel)]="selectedAreaId" name="area" required>
+            <mat-option *ngFor="let area of listaAree" [value]="area.id">
+              {{ area.nome }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>location_on</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon> 
+          <input matInput [(ngModel)]="username" name="user" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon> 
+          <input matInput [(ngModel)]="password" name="pass" type="password" required>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" class="btn-block" 
+                  [disabled]="!username || !password || !selectedAreaId">
+            ACCEDI
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+</div>

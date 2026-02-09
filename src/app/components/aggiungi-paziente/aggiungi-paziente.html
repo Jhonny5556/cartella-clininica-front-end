@@ -1,0 +1,59 @@
+<div class="form-container">
+  
+  <h3>{{ pazienteId ? 'Modifica Paziente' : 'Nuovo Paziente' }}</h3>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="example-form">
+
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" placeholder="Es. Mario">
+      <mat-error *ngIf="form.get('nome')?.invalid">Il nome è obbligatorio</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Cognome</mat-label>
+      <input matInput formControlName="cognome" placeholder="Es. Rossi">
+      <mat-error *ngIf="form.get('cognome')?.invalid">Il cognome è obbligatorio</mat-error>
+    </mat-form-field>
+
+     <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Data di Nascita</mat-label>
+      <input matInput [matDatepicker]="pickerNascita" 
+             formControlName="dataNascita"
+             [max]="maxDate">
+      <mat-datepicker-toggle matSuffix [for]="pickerNascita"></mat-datepicker-toggle>
+      <mat-datepicker #pickerNascita></mat-datepicker>
+    </mat-form-field>
+
+ <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Data Ingresso</mat-label>
+      <input matInput [matDatepicker]="picker" 
+             formControlName="dataIngresso"
+             [min]="minDate">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>Stato Paziente</mat-label>
+      <mat-select formControlName="stato">
+        <mat-option value="ATTESA">In Attesa</mat-option>
+        <mat-option value="RICOVERATO">Ricoverato</mat-option>
+        <mat-option value="DIMESSO">Dimesso</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <br>
+
+    <div class="button-row">
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        {{ pazienteId ? 'Salva Modifiche' : 'Aggiungi Paziente' }}
+      </button>
+
+      <button mat-button type="button" (click)="resetForm()" style="margin-left: 10px;">
+       Pulisci
+      </button>
+    </div>
+
+  </form>
+</div>
