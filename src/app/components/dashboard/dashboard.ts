@@ -42,7 +42,7 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  // --- QUESTA È LA FUNZIONE MODIFICATA PER FIXARE L'ERRORE 400 ---
+  // QUESTA È LA FUNZIONE MODIFICATA PER FIXARE L'ERRORE 400
   vaiAlReparto(reparto: string) {
     console.log('Reparto selezionato:', reparto);
 
@@ -64,7 +64,7 @@ export class DashboardComponent implements OnInit {
     //questa chiave viene letta dall'auth.interceptor.ts
     sessionStorage.setItem('repartoToken', token);
 
-    // 3. Salviamo anche il nome del reparto per mostrarlo nella pagina pazienti
+    //Salviamo anche il nome del reparto per mostrarlo nella pagina pazienti
     sessionStorage.setItem('repartoNome', reparto);
 
     // Andiamo alla pagina
